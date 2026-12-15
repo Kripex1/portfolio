@@ -225,3 +225,67 @@ body:not(.still) #stage{height:710svh}
  #moves{height:32px;margin:8px 0;padding:3px 0;font-size:12px}
  #chess .close{width:38px;height:38px}
 }
+
+/* My desk */
+#open-desk{display:inline-flex;align-items:center;margin-left:22px;gap:8px;font-size:19px;text-shadow:var(--lift)}
+#open-desk span{font:500 17px var(--mono);color:#ffbeaa}
+#open-desk:hover{color:#ffbeaa}
+#desk{width:min(94vw,780px);max-height:94dvh;padding:32px;background:#181c1c;border:1px solid #ffffff2b;border-radius:18px;overscroll-behavior:contain}
+.desk-top,#music,.activity>div:not(#calendar),.scale,#commands,#shell,.console-title{display:flex;align-items:center}
+.desk-top{justify-content:space-between;margin:0 50px 22px 0;gap:15px}
+#desk-title{font-size:clamp(34px,4vw,50px);margin:0;white-space:nowrap}
+#desk-title i,.prompt,#shell label{color:#ffc1aa}
+#music{gap:10px;min-width:0}
+#music svg{flex:none}
+#music span,.scale,#total,#day,.console-title{font:12px var(--mono);color:var(--soft)}
+#music span{text-transform:uppercase;font-size:10px}
+#song{font-size:15px;line-height:1.25;overflow-wrap:anywhere}
+#console{background:#0c1010;border:1px solid var(--line);border-radius:12px;font:14px/1.65 var(--mono);overflow:hidden}
+.console-title{padding:10px 16px;gap:20px;background:#242929}
+.console-title span{color:#ffb391;letter-spacing:2px}
+#output{height:clamp(105px,18svh,185px);overflow:auto;white-space:pre-wrap;padding:14px 16px 0;overflow-wrap:anywhere}
+#shell{padding:10px 16px;gap:12px}
+#shell label{margin:0;white-space:nowrap}
+#command{margin:0;border:0;padding:4px;min-width:0;font-size:16px;caret-color:#ffbeaa}
+#command:focus{outline:1px solid #ffffff36;outline-offset:1px}
+#commands{gap:6px;flex-wrap:wrap;margin:12px 0 22px}
+#commands button,#network button{font:12px var(--mono);border:1px solid var(--line);padding:7px 12px;border-radius:16px}
+#commands button:hover,#network button:hover{color:#ffc1aa;border-color:currentColor}
+.activity>div:not(#calendar){justify-content:space-between;gap:6px;flex-wrap:wrap}
+.activity a{font-size:16px;border:0}
+#calendar{margin:12px 0;display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);grid-template-columns:repeat(var(--weeks),1fr);gap:clamp(1px,.24vw,3px)}
+#calendar button,.scale i{aspect-ratio:1;background:#343b39;border-radius:2px}
+#calendar button:hover,#calendar button:focus-visible{outline:1px solid white;outline-offset:1px}
+.scale{gap:4px}.scale i{width:10px}
+#calendar .level1,.scale i:nth-child(2){background:#784538}
+#calendar .level2,.scale i:nth-child(3){background:#ba6344}
+#calendar .level3,.scale i:nth-child(4){background:#fb916e}
+#calendar .level4,.scale i:nth-child(5){background:#ffd1b6}
+.midnight{--gold:#a399ff;--wall:#10112b}
+.midnight .places img{filter:grayscale(1) brightness(.47) sepia(.95) hue-rotate(195deg) saturate(3)}
+.midnight .hero-copy h1 i,.midnight .mark i,.midnight #desk-title i{color:#b4baff}
+.midnight #desk,.midnight #chess{background:#161731}
+.midnight #board .dark{background:#7772af}
+.midnight #board .light{background:#eae5fe}
+#network{margin-top:10px;font-size:15px}
+#network button{margin:6px 5px 0 0}
+#network input{font:12px var(--mono)}
+#network:not([hidden])~#moves{height:46px;margin:8px 0}
+#network:not([hidden])~#game-state{margin-top:12px}
+@media(max-width:650px){
+ #desk{padding:20px 14px}
+ .desk-top{align-items:start;flex-direction:column;gap:8px;margin-bottom:15px}
+ #commands button{padding:6px 8px}
+ #console{font-size:12px}
+ #total,#day,.scale{font-size:10px}
+ #calendar button{border-radius:1px}
+ #open-desk{font-size:16px;gap:5px;margin-left:10px}
+ .hero-copy .go{padding-right:15px}
+ .hero-copy .go span{margin-right:10px}
+}
+#challenge{display:block;padding:9px 12px;background:#ffc2a5;color:#17201d;font-weight:600;border:0;border-radius:7px;text-align:center;margin:12px 0}
+#challenge:hover{background:#fff8e8}
+#network:not([hidden])~#game-help{font-size:13px;min-height:0;margin:6px 0}
+#network:not([hidden])~.tools #flip{padding:7px}
+#network[hidden]~.tools [hidden]{display:none}
+#network [hidden]{display:none}

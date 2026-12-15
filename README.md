@@ -8,6 +8,16 @@ Scroll down to open the laptop, then scroll back up to close it. Visitors who pr
 
 Open Chess in the navigation to play a casual bot or share a board on one device. Select a piece and its destination with a pointer or use the arrow keys and Enter. Closing the dialog preserves the position until the page reloads.
 
+Choose **Online** to challenge [Kripex2 on Lichess](https://lichess.org/?user=Kripex2#friend) or create a one-use invitation. Keep the host tab open. The first guest to join plays Black. Send the link privately. PeerJS 1.5.5 uses PeerJS Cloud for signaling and a WebRTC data channel for moves. Both players validate every move. Networks that block WebRTC can use the Lichess option. The MIT license is included in `vendor/peer.js`.
+
+## My desk
+
+Click **My desk** or press `/` for the terminal. Try `help`, `projects`, `skills`, `chess` or `music`. Use the arrow keys for history. Commands run only inside the interface.
+
+The calendar shows public GitHub activity. It checks the Jogruber GitHub Contributions API when the desk opens and keeps a dated snapshot from GitHub if that request fails. Run `node activity.mjs` to refresh the bundled snapshot.
+
+[Spotify setup](spotify/README.md) is optional. Without it the panel displays the disconnected state.
+
 ## Run locally
 
 Use Node.js 22.12 or later. The repository includes the media and fonts.

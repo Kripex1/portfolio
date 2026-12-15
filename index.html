@@ -18,7 +18,7 @@
 <div class="portrait"><img class="portrait-poster" src="assets/aqil.png" fetchpriority="high" alt="Muhammad Aqil in a black suit and black tie"><canvas id="gaze" width="1254" height="1254" aria-hidden="true"></canvas></div>
 <div class="hero-copy"><p class="kicker">Computer Science · IIUM</p>
 <h1 id="hero-title">Muhammad<br><i>Aqil</i></h1>
-<a class="go" href="https://github.com/Kripex1"><span aria-hidden="true">↗</span>My GitHub</a></div>
+<a class="go" href="https://github.com/Kripex1"><span aria-hidden="true">↗</span>My GitHub</a><button id="open-desk"><span>&gt;_</span> My desk</button></div>
 <button class="chess-card" data-chess><span aria-hidden="true"></span>Play chess ↗</button>
 <aside class="quote" aria-label="Project shortcuts"><p class="kicker">From my desk</p><button data-jump="0">Quizlah <span>↗</span></button><button data-jump="1">IIUM Schedule <span>↗</span></button><button data-jump="2">Code samples <span>↗</span></button></aside>
 <div class="scroll-hint" aria-hidden="true">Scroll to explore ↓</div>
@@ -39,6 +39,20 @@
 <div class="finale"><div class="finale-row"><div class="half"><span>Have an idea</span><p>Let’s build</p></div><div class="half"><span>for a project?</span><p>together</p></div></div>
 <button class="finale-cta" data-brief>Start a project &nbsp; →</button></div>
 </section></div></main>
+<dialog id="desk" aria-labelledby="desk-title">
+ <button class="close" aria-label="Close desk">×</button>
+ <div class="desk-top"><h2 id="desk-title">Aqil’s <i>desk</i></h2>
+ <div id="music"><svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#1ed760"/><path d="M6 11Q17 7 26 13M7 16Q16 13 24 18M8 21Q16 19 22 23" stroke="#101513" fill="none" stroke-width="2.5" stroke-linecap="round"/></svg><div><span>Spotify · Now playing</span><div id="song">Not connected</div></div></div></div>
+ <div id="console">
+ <div class="console-title"><span aria-hidden="true">● ● ●</span> aqil@iium &nbsp; ~</div>
+ <div id="output" role="log" aria-label="Terminal history"></div>
+ <form id="shell"><label for="command">aqil ~ $</label><input id="command" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="80" placeholder="Type help"></form>
+ </div>
+ <div id="commands"><button>about</button><button>skills</button><button>projects</button><button>chess</button><button>help</button></div>
+ <section class="activity"><div><a href="https://github.com/Kripex1" target="_blank" rel="noopener">GitHub / Kripex1 ↗</a><span id="total"></span></div>
+ <div id="calendar" role="group" aria-label="Daily GitHub contributions"></div>
+ <div><span id="day"></span><span class="scale">Less <i></i><i></i><i></i><i></i><i></i> More</span></div></section>
+</dialog>
 <dialog id="chess" aria-labelledby="chess-title">
 <button class="close" aria-label="Close chess">×</button>
 <div class="match">
@@ -49,7 +63,15 @@
  <div class="game-panel">
   <div class="kicker">Aqil’s game room</div>
   <h2 id="chess-title">Chess</h2>
-  <div class="modes"><button data-mode="bot" aria-pressed="true">Vs bot</button><button data-mode="local" aria-pressed="false">2 players</button></div>
+  <div class="modes"><button data-mode="bot" aria-pressed="true">Vs bot</button><button data-mode="local" aria-pressed="false">2 players</button><button data-mode="online" aria-pressed="false">Online</button></div>
+  <div id="network" hidden>
+   <a id="challenge" href="https://lichess.org/?user=Kripex2#friend" target="_blank" rel="noopener noreferrer">Challenge Aqil on Lichess ↗</a>
+   <div id="connection" role="status"></div>
+   <input id="invite" readonly aria-label="Private chess invitation" hidden>
+   <button id="connect">Create invite</button>
+   <button id="copy-link" hidden>Copy invite</button>
+   <button id="leave" hidden>Leave</button>
+  </div>
   <p id="game-state" role="status"></p>
   <p id="game-help"></p>
   <div id="moves" aria-label="Move history"></div>
@@ -70,4 +92,4 @@
 <button class="brief-save">Save my brief &nbsp; ↓</button><small>This downloads a text file to your device. Nothing is sent.</small></form></dialog>
 <div role="status" class="toast"></div>
 <noscript>Enable JavaScript to explore the work gallery.</noscript>
-<script src="app.js"></script><script src="vendor/chess.js"></script><script src="game.js"></script></body></html>
+<script src="app.js"></script><script src="vendor/chess.js"></script><script src="vendor/peer.js"></script><script src="game.js"></script><script src="activity.js"></script><script src="settings.js"></script><script src="desk.js"></script></body></html>

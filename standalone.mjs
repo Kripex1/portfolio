@@ -3,7 +3,7 @@ import {readFile,writeFile} from 'node:fs/promises'
 import {assets} from './download-assets.mjs'
 const read=f=>readFile(f,'utf8')
 let html=await read('index.html'),fonts=await read('fonts.css'),js=await read('app.js')
-for(const f of ["vendor/chess.js","game.js"]){
+for(const f of ["vendor/chess.js","vendor/peer.js","game.js","activity.js","settings.js","desk.js"]){
  const code=await read(f)
  html=html.replace('<script src="'+f+'"></script>',()=>"<script>"+code+"</script>")
 }

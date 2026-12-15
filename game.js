@@ -16,6 +16,99 @@
  $('.chess-card span').innerHTML=icon('n','b')
  const game=new ChessRules()
  let mode='bot',selected=null,flipped=false,timer,pending,focus='e2'
+ // Only exchange moves. Never accept a remote board, undo or restart.
+ const net=$('#network'),status=$('#connection'),invite=$('#invite')
+ const connect=$('#connect'),leave=$('#leave'),copy=$('#copy-link')
+ const incoming=/^#chess-([a-f0-9]{32})$/.exec(location.hash)?.[1]
+ let peer,channel,side,connected=false,timeout,joinId=incoming
+ function disconnect(message=''){
+  clearTimeout(timeout)
+  const old=peer
+  peer=channel=null;connected=false
+  old?.destroy()
+  invite.hidden=copy.hidden=leave.hidden=true
+  invite.value=''
+  connect.hidden=false
+  connect.textContent=joinId?'Join match':'Create invite'
+  status.textContent=message||(joinId?'Private invitation · Play Black':'Share a link to play a friend.')
+ }
+ function finish(message){
+  disconnect(message)
+  selected=pending=null
+  render()
+ }
+ function attach(link,owner){
+  if(channel){link.close();return}
+  channel=link
+  link.on('open',()=>{
+   if(peer!==owner)return
+   clearTimeout(timeout)
+   connected=true
+   status.textContent='Connected · You play '+sides[side]
+   copy.hidden=invite.hidden=true
+   render()
+  })
+  link.on('data',message=>{
+   if(channel!==link||!connected)return
+   if(!message||message.ply!==game.history().length||game.turn()===side||game.isGameOver()||
+     typeof message.uci!=='string'||!/^[a-h][1-8][a-h][1-8][qrbn]?$/.test(message.uci)){
+    finish('Match ended · Invalid move');return
+   }
+   const legal=game.moves({verbose:true}).find(m=>m.lan===message.uci)
+   if(!legal){finish('Match ended · Illegal move');return}
+   game.move(legal);selected=pending=null;render()
+  })
+  const lost=()=>{if(channel===link)finish('Opponent disconnected.')}
+  link.on('close',lost);link.on('error',lost)
+ }
+ connect.onclick=()=>{
+  if(peer)return
+  game.reset();selected=pending=null
+  side=joinId?'b':'w';flipped=side==='b';focus=flipped?'e7':'e2'
+  render()
+  const key=Array.from(crypto.getRandomValues(new Uint8Array(16)),v=>v.toString(16).padStart(2,'0')).join('')
+  status.textContent='Connecting…'
+  connect.hidden=true;leave.hidden=false
+  try{
+   const owner=peer=new Peer('aqil-'+key,{secure:true})
+   timeout=setTimeout(()=>finish('Connection timed out. Try again.'),20000)
+   owner.on('open',()=>{
+    if(peer!==owner)return
+    if(joinId){attach(owner.connect('aqil-'+joinId,{reliable:true,serialization:'json'}),owner);return}
+    clearTimeout(timeout)
+    const url=new URL(location.protocol==='file:'?'https://kripex1.github.io/portfolio/':location.href)
+    url.search='';url.hash='chess-'+key
+    invite.value=url.href;invite.hidden=copy.hidden=false
+    copy.textContent='Copy invite'
+    status.textContent='Waiting for Black. Keep this tab open.'
+   })
+   owner.on('connection',link=>{
+    if(peer!==owner||joinId||channel){link.close();return}
+    attach(link,owner)
+    timeout=setTimeout(()=>finish('Connection timed out.'),20000)
+   })
+   owner.on('error',err=>{
+    if(peer===owner&&!connected)finish(err.type==='peer-unavailable'?'Invite expired or host offline.':'Cannot connect. Check your network.')
+   })
+   owner.on('disconnected',()=>{if(peer===owner&&!connected)finish('Network unavailable. Try again.')})
+  }catch{finish('WebRTC is unavailable in this browser.')}
+ }
+ leave.onclick=()=>{
+  if(connected&&!game.isGameOver()&&!confirm('Leave this game?'))return
+  finish('Match closed.')
+ }
+ copy.onclick=async()=>{
+  try{await navigator.clipboard.writeText(invite.value);copy.textContent='Copied!'}
+  catch{invite.select();copy.textContent='Select and copy'}
+ }
+ function onlineUI(){
+  const online=mode==='online'
+  net.hidden=!online
+  $('#undo').hidden=$('#restart').hidden=online
+  if(!online)return
+  $('#game-help').textContent=connected?'Moves sync directly between browsers.':'Only share with someone you trust. A direct connection can reveal your IP address.'
+  if(!connected&&!game.isGameOver())$('#game-state').textContent='Online chess'
+ }
  const squares=Array.from({length:64},(_,i)=>'abcdefgh'[i%8]+(8-Math.floor(i/8)))
  const cells=squares.map((_,i)=>{
   const cell=document.createElement('button')
@@ -59,13 +152,19 @@
   log.textContent=history.map((m,i)=>(i%2?'':(i/2+1)+'. ')+m.san).join('  ')||'No moves yet'
   log.scrollTop=log.scrollHeight
   promotion.hidden=!pending;board.inert=!!pending
+  onlineUI()
   all('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode))
  }
  function play(move){
-  game.move(move);pending=selected=null
+  const played=game.move(move);pending=selected=null
+  if(mode==='online'){
+   try{channel.send({ply:game.history().length-1,uci:played.lan})}
+   catch{game.undo();finish('Move could not be sent.');return}
+  }
   render();queueBot()
  }
  function pick(sq){
+  if(mode==='online'&&(!connected||side!==game.turn()))return
   if(game.isGameOver()||botTurn()||pending)return
   focus=sq
   const move=selected&&game.moves({square:selected,verbose:true}).find(m=>m.to===sq)
@@ -114,12 +213,18 @@
  }
  $('#flip').onclick=()=>{flipped=!flipped;render()}
  function reset(next){
-  if(game.history().length&&!game.isGameOver()&&!confirm('Start a new game and discard this position?'))return
+  if((connected||game.history().length)&&!game.isGameOver()&&!confirm('Start a new game and discard this position?'))return
+  if(mode==='online'){joinId=null;history.replaceState(null,'',location.pathname+location.search)}
+  disconnect()
   clearTimeout(timer);mode=next;selected=pending=null;flipped=false;focus='e2'
   game.reset();render()
  }
  $('#restart').onclick=()=>reset(mode)
  all('[data-mode]').forEach(b=>b.onclick=()=>{if(mode!==b.dataset.mode)reset(b.dataset.mode)})
  all('[data-chess]').forEach(b=>b.onclick=()=>{render();show(room,b);queueBot()})
+ if(incoming){
+  reset('online')
+  $('nav [data-chess]').click()
+ }
  room.addEventListener('close',()=>clearTimeout(timer))
 })()

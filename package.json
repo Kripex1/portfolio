@@ -1,1 +1,1 @@
-{"name":"muhammad-aqil","version":"1.0.0","private":true,"type":"module","scripts":{"assets":"node download-assets.mjs","build":"node --check game.js && node --check app.js && node build.mjs"}}
+{"name":"muhammad-aqil","version":"1.0.0","private":true,"type":"module","scripts":{"assets":"node download-assets.mjs","build":"node --check desk.js && node --check game.js && node --check app.js && node build.mjs"}}
