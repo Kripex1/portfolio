@@ -16,7 +16,7 @@ Click **My desk** or press `/` for the terminal. Try `help`, `projects`, `skills
 
 The calendar shows public GitHub activity. It checks the Jogruber GitHub Contributions API when the desk opens and keeps a dated snapshot from GitHub if that request fails. Run `node activity.mjs` to refresh the bundled snapshot.
 
-[Spotify setup](spotify/README.md) is optional. Without it the panel displays the disconnected state.
+My desk reads public Last.fm activity for [Kripex1](https://www.last.fm/user/Kripex1) via the third-party Last.fm Last Played service. It refreshes every 30 seconds while visible. Selecting the track opens Last.fm. The optional [Spotify Worker](spotify/README.md) overrides Last.fm when configured in `settings.js`.
 
 ## Run locally
 

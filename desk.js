@@ -42,7 +42,7 @@
   if(Object.hasOwn(commands,cmd))line(commands[cmd])
   else if(cmd==='clear')output.replaceChildren()
   else if(cmd==='exit')desk.close()
-  else if(cmd==='music')line($('#song').textContent)
+  else if(cmd==='music')line($('#listening').textContent+' · '+$('#song').textContent)
   else if(cmd==='chess')jump(()=>$('nav [data-chess]').click())
   else if(/^[123]$/.test(cmd))jump(()=>openCase(Number(cmd)-1,entry))
   else if(cmd==='knight')secret()
@@ -106,19 +106,46 @@
    if(days.length===365&&days.at(-1)[0]>=window.calendarSnapshot.at(-1)[0]&&days.every(([d,c,l])=>/^\d{4}-\d\d-\d\d$/.test(d)&&Number.isInteger(c)&&c>=0&&Number.isInteger(l)&&l>=0&&l<=4))draw(days)
   }catch{/* Keep the dated GitHub snapshot when offline. */}
  }
- async function nowPlaying(){
-  if(!desk.open||document.hidden||!window.musicEndpoint)return
-  const song=$('#song')
-  try{
-   const r=await fetch(window.musicEndpoint,{signal:AbortSignal.timeout(7000)})
-   if(!r.ok)throw Error()
-   const track=await r.json()
-   if(!track.playing){song.textContent='Nothing playing';return}
+ const music=$('#music'),art=$('#artwork'),song=$('#song'),label=$('#listening')
+ const username=window.lastfmUser||'Kripex1'
+ const profile='https://www.last.fm/user/'+encodeURIComponent(username)
+ const endpoint=window.musicEndpoint||'https://lastfm-last-played.biancarosa.com.br/'+encodeURIComponent(username)+'/latest-song'
+ let checking=false
+ art.onerror=()=>{art.hidden=true}
+ function showMusic(state,text,href,cover='',playing=false){
+  music.classList.toggle('playing',playing)
+  label.textContent=state
+  if(song.textContent!==text||song.firstElementChild?.href!==href){
    const a=document.createElement('a')
-   a.textContent=track.title+' — '+track.artist
-   if(/^[a-zA-Z0-9]{22}$/.test(track.id))a.href='https://open.spotify.com/track/'+track.id
-   a.rel='noopener';a.target='_blank';song.replaceChildren(a)
-  }catch{song.textContent='Playback unavailable'}
+   a.textContent=text;a.href=href;a.rel='noopener noreferrer';a.target='_blank'
+   song.replaceChildren(a)
+  }
+  if(cover&&(art.hidden||art.src!==cover)){art.hidden=false;art.src=cover}
+  if(!cover){art.hidden=true;art.removeAttribute('src')}
  }
+ async function nowPlaying(){
+  if(!desk.open||document.hidden||checking)return
+  checking=true
+  try{
+   const r=await fetch(endpoint,{cache:'no-store',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(9000)})
+   if(!r.ok)throw Error()
+   const data=await r.json()
+   if(window.musicEndpoint){
+    if(!data.playing)return showMusic('Spotify','Nothing playing','https://open.spotify.com/')
+    if(!/^[a-zA-Z0-9]{22}$/.test(data.id))throw Error()
+    return showMusic('Spotify · Now playing',data.title+' — '+data.artist,'https://open.spotify.com/track/'+data.id,'',true)
+   }
+   const track=data.track,artist=track?.artist?.['#text']
+   if(!track?.name||!artist)throw Error()
+   const playing=String(track['@attr']?.nowplaying)==='true'
+   const cover=track.image?.find(i=>i.size==='large')?.['#text']||''
+   const url=track.url?.startsWith('https://www.last.fm/music/')?track.url:profile
+   showMusic(playing?'Last.fm · Now playing':'Last.fm · Last played',track.name+' — '+artist,url,
+    cover.startsWith('https://lastfm-img.freetls.fastly.net/')?cover:'',playing)
+  }catch{
+   showMusic('Playback unavailable',window.musicEndpoint?'Open Spotify ↗':'View Last.fm ↗',window.musicEndpoint?'https://open.spotify.com/':profile)
+  }finally{checking=false}
+ }
+ document.addEventListener('visibilitychange',nowPlaying)
  setInterval(nowPlaying,30000)
 })()
