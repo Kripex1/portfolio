@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0b0a">
+<meta name="description" content="Muhammad Aqil, second-year Computer Science student at IIUM. Explore Quizlah, IIUM Schedule and the languages I’m learning.">
+<title>Muhammad Aqil — Computer Science at IIUM</title>
+<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css">
+</head><body>
+<header class="top">
+<a class="mark" href="#home" aria-label="Muhammad Aqil, back to start">Muhammad Aqil</a>
+<div class="status"><span><i class="dot"></i>BCS / <b>Year 2</b></span><span><i class="pin"></i>Studying at / <b>IIUM</b></span></div>
+<nav aria-label="Main"><a class="nav-link" href="#work">Work</a><button class="nav-link" data-brief>Say hello</button></nav>
+</header>
+<div class="meter" aria-hidden="true"></div>
+<main id="stage"><div class="scene">
+<section class="hero" id="home" aria-labelledby="hero-title">
+<div class="places" aria-hidden="true"></div>
+<div class="portrait"><img class="portrait-poster" src="assets/aqil.png" fetchpriority="high" alt="Muhammad Aqil in a charcoal blazer and burgundy tie"></div>
+<div class="hero-copy"><p class="kicker">Hi, I’m Aqil</p>
+<h1 id="hero-title">Computer Science<br>student<span class="mobile"> at IIUM</span></h1>
+<button class="go" data-brief><span aria-hidden="true">→</span>Start a project</button></div>
+<figure class="quote"><blockquote>I’m learning to code by building tools for students, from <b>SPM practice</b> to <b>class schedules</b></blockquote><figcaption>Muhammad Aqil</figcaption></figure>
+<div class="scroll-hint" aria-hidden="true">Scroll to explore ↓</div>
+</section>
+<section class="showcase" aria-label="Quizlah demo" inert>
+ <div class="device">
+  <img src="assets/laptop.webp" alt="Quizlah’s SPM practice dashboard on a laptop">
+  <video id="laptop" muted playsinline preload="auto" aria-hidden="true" src="assets/laptop.webm"></video>
+ </div>
+ <a href="https://quizlah.onrender.com/" target="_blank" rel="noopener">Try Quizlah ↗</a>
+</section>
+<section id="work" class="work" aria-label="Selected work" inert>
+<p class="work-label">My learning journey</p>
+<div class="depth"><div class="helix"></div></div>
+<div class="caption"><div><span id="cap-kind"></span><h2 id="cap-name"></h2></div>
+<button data-open-current>Open case <span>↗</span></button>
+<div class="caption-nav"><button class="prev" aria-label="Previous project">←</button><span id="cap-count" aria-live="polite"></span><button class="next" aria-label="Next project">→</button></div></div>
+<div class="finale"><div class="finale-row"><div class="half"><span>Have an idea</span><p>Let’s build</p></div><div class="half"><span>for a project?</span><p>together</p></div></div>
+<button class="finale-cta" data-brief>Start a project &nbsp; →</button></div>
+</section></div></main>
+<dialog class="case" aria-labelledby="case-name"><button class="close" aria-label="Close case">×</button>
+<div class="case-art"><img alt=""></div><div class="case-copy">
+<div class="kicker" id="case-kind"></div><h2 id="case-name"></h2><p id="case-text"></p>
+<div id="examples" hidden><div id="options"></div><pre></pre></div>
+<a id="visit"></a><button class="case-next">Next case &nbsp; →</button></div></dialog>
+<dialog class="brief" aria-labelledby="brief-title"><button class="close" aria-label="Close form">×</button>
+<div class="kicker">New project</div><h2 id="brief-title">Tell me about <em>your idea</em></h2>
+<p>Find me on <a href="https://github.com/Kripex1">GitHub @Kripex1</a> or save a brief to share later.</p>
+<form id="brief-form"><label>Your name<input name="name" autocomplete="name" maxlength="80" placeholder="Optional"></label>
+<label>What are we making?<textarea name="idea" maxlength="3000" rows="3" required placeholder="A website, a study tool…"></textarea></label>
+<label>When<input name="when" maxlength="120" placeholder="For example, next semester"></label>
+<button class="brief-save">Save my brief &nbsp; ↓</button><small>This downloads a text file to your device. Nothing is sent.</small></form></dialog>
+<div role="status" class="toast"></div>
+<noscript>Enable JavaScript to explore the work gallery.</noscript>
+<script src="app.js"></script></body></html>
