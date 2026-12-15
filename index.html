@@ -9,7 +9,7 @@
 <header class="top">
 <a class="mark" href="#home" aria-label="Muhammad Aqil, back to start">M<i>A</i></a>
 <div class="status"><span><i class="dot"></i>BCS / <b>Year 2</b></span><span><i class="pin"></i>Studying at / <b>IIUM</b></span></div>
-<nav aria-label="Main"><a class="nav-link" href="#work">Work</a><button class="nav-link" data-brief>Say hello</button></nav>
+<nav aria-label="Main"><a class="nav-link" href="#work">Work</a><button class="nav-link" data-chess>Chess</button><button class="nav-link" data-brief>Say hello</button></nav>
 </header>
 <div class="meter" aria-hidden="true"></div>
 <main id="stage"><div class="scene">
@@ -19,6 +19,7 @@
 <div class="hero-copy"><p class="kicker">Computer Science · IIUM</p>
 <h1 id="hero-title">Muhammad<br><i>Aqil</i></h1>
 <a class="go" href="https://github.com/Kripex1"><span aria-hidden="true">↗</span>My GitHub</a></div>
+<button class="chess-card" data-chess><span aria-hidden="true"></span>Play chess ↗</button>
 <aside class="quote" aria-label="Project shortcuts"><p class="kicker">From my desk</p><button data-jump="0">Quizlah <span>↗</span></button><button data-jump="1">IIUM Schedule <span>↗</span></button><button data-jump="2">Code samples <span>↗</span></button></aside>
 <div class="scroll-hint" aria-hidden="true">Scroll to explore ↓</div>
 </section>
@@ -38,6 +39,23 @@
 <div class="finale"><div class="finale-row"><div class="half"><span>Have an idea</span><p>Let’s build</p></div><div class="half"><span>for a project?</span><p>together</p></div></div>
 <button class="finale-cta" data-brief>Start a project &nbsp; →</button></div>
 </section></div></main>
+<dialog id="chess" aria-labelledby="chess-title">
+<button class="close" aria-label="Close chess">×</button>
+<div class="match">
+ <div class="board-wrap">
+  <div id="board" aria-label="Chess board" role="group"></div>
+  <div id="promote" hidden><p>Promote to</p></div>
+ </div>
+ <div class="game-panel">
+  <div class="kicker">Aqil’s game room</div>
+  <h2 id="chess-title">Chess</h2>
+  <div class="modes"><button data-mode="bot" aria-pressed="true">Vs bot</button><button data-mode="local" aria-pressed="false">2 players</button></div>
+  <p id="game-state" role="status"></p>
+  <p id="game-help"></p>
+  <div id="moves" aria-label="Move history"></div>
+  <div class="tools"><button id="undo">Undo</button><button id="flip">Flip</button><button id="restart">New game</button></div>
+ </div>
+</div></dialog>
 <dialog class="case" aria-labelledby="case-name"><button class="close" aria-label="Close case">×</button>
 <div class="case-art"><img alt=""></div><div class="case-copy">
 <div class="kicker" id="case-kind"></div><h2 id="case-name"></h2><p id="case-text"></p>
@@ -52,4 +70,4 @@
 <button class="brief-save">Save my brief &nbsp; ↓</button><small>This downloads a text file to your device. Nothing is sent.</small></form></dialog>
 <div role="status" class="toast"></div>
 <noscript>Enable JavaScript to explore the work gallery.</noscript>
-<script src="app.js"></script></body></html>
+<script src="app.js"></script><script src="vendor/chess.js"></script><script src="game.js"></script></body></html>

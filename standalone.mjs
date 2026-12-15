@@ -3,6 +3,10 @@ import {readFile,writeFile} from 'node:fs/promises'
 import {assets} from './download-assets.mjs'
 const read=f=>readFile(f,'utf8')
 let html=await read('index.html'),fonts=await read('fonts.css'),js=await read('app.js')
+for(const f of ["vendor/chess.js","game.js"]){
+ const code=await read(f)
+ html=html.replace('<script src="'+f+'"></script>',()=>"<script>"+code+"</script>")
+}
 const images={}
 for(const {file} of assets){
  const b=(await readFile(file)).toString('base64')

@@ -145,6 +145,11 @@ function follow(x,y){
  if(!frame)frame=requestAnimationFrame(animate)
 }
 function aim(e){
+ if(!running())return
+ hero.style.setProperty("--pointer-x",px(e.clientX))
+ hero.style.setProperty("--pointer-y",px(e.clientY))
+ hero.style.setProperty("--shift-x",px((e.clientX/innerWidth-.5)*24))
+ hero.style.setProperty("--shift-y",px((e.clientY/innerHeight-.5)*20))
  const r=gaze.getBoundingClientRect()
  const side=(innerWidth<=800?Math.max:Math.min)(r.width,r.height)
  const eyeY=r.top+(innerWidth<=800?0:r.height-side)+side*.292
@@ -169,12 +174,13 @@ const places=Array.from({length:10},(_,i)=>{
 })
 let place=0
 places[0].className='on'
+const colour=places[0].cloneNode();colour.className="colour on";$(".places").append(colour)
 setInterval(()=>{
  if(!running())return
  for(let n=1;n<10;n++){
   const next=(place+n)%10
   if(!places[next].naturalWidth)continue
-  places[place].className='';places[next].className='on';place=next;break
+  places[place].className='';places[next].className='on';place=next;colour.src=places[next].src;break
  }
 },5200)
 
@@ -268,7 +274,7 @@ function update(p){
   c.style.transform='translate(-50%,-50%) translate3d('+xyz.map(px)+') rotateY('+yaw+'deg) rotateZ('+mix(-24,0,ease(arr))+'deg) scale('+mix(.28,1,f)+')'
   c.style.setProperty('--arrive',ease(arr/.28))
   c.style.visibility=arr>0&&p<.9?'visible':'hidden'
-  c.style.pointerEvents=arr>.995&&Math.abs(th)<83?'auto':'none'
+  c.style.pointerEvents=intro>=.98&&arr>.995&&Math.abs(th)<83?'auto':'none'
   c.tabIndex=n===active&&Math.abs(th)<30&&arr>.995?0:-1
  })
  if(project!==Math.floor(active/3))setProject(Math.floor(active/3))
@@ -304,10 +310,11 @@ function motion(){
 }
 still.onchange=motion
 document.onvisibilitychange=()=>{schedule();startHead()}
+const projectStop=i=>.22+.46*((3*i+1)*50+25)/425
 function goTo(i,focus=false){
  i=clamp(i,0,2)
  if(still.matches){setProject(i);cards[i*3+1].scrollIntoView({block:'center'});return}
- const at=.22+.46*((3*i+1)*50+25)/425
+ const at=projectStop(i)
  pending=focus?{i,at}:null
  scrollTo({top:range*scrollAt(at),behavior:'smooth'})
 }
@@ -320,7 +327,7 @@ work.onkeydown=e=>{
 }
 function navigate(hash,instant=false){
  if(dirty)measure()
- const top=hash==='#work'?(still.matches?work.offsetTop:range*scrollAt(.22)):0
+ const top=hash==='#work'?(still.matches?work.offsetTop:range*scrollAt(projectStop(0))):0
  scrollTo({top,behavior:instant||still.matches?'instant':'smooth'})
  if(instant)smooth=top
  schedule()
